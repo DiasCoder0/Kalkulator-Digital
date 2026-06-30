@@ -1,0 +1,162 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.calculator {
+  background: #1e1e1e;
+  border-radius: 24px;
+  padding: 24px;
+  width: 340px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.6),
+    0 0 0 1px rgba(255, 255, 255, 0.05);
+}
+
+.brand {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.3);
+  font-size: 11px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* Display */
+.display {
+  background: #141414;
+  border-radius: 16px;
+  padding: 20px 20px 14px;
+  margin-bottom: 20px;
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  color: rgba(255, 255, 255, 0.35);
+  font-size: 15px;
+  min-height: 22px;
+  word-break: break-all;
+  text-align: right;
+  margin-bottom: 6px;
+}
+
+.result {
+  color: #ffffff;
+  font-size: 44px;
+  font-weight: 300;
+  word-break: break-all;
+  text-align: right;
+  line-height: 1.1;
+  transition: font-size 0.1s;
+}
+
+.result.error {
+  color: #ff6b6b;
+  font-size: 22px;
+}
+
+.result.small {
+  font-size: 32px;
+}
+
+/* Buttons Grid */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.btn {
+  background: #2d2d2d;
+  color: #ffffff;
+  border: none;
+  border-radius: 50%;
+  width: 68px;
+  height: 68px;
+  font-size: 22px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: background 0.12s, transform 0.08s;
+  outline: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  justify-self: center;
+  user-select: none;
+}
+
+.btn:hover {
+  background: #3d3d3d;
+}
+
+.btn:active {
+  transform: scale(0.93);
+  background: #4a4a4a;
+}
+
+/* Special (AC, +/-, %) */
+.btn-special {
+  background: #505050;
+  color: #ffffff;
+  font-size: 18px;
+}
+
+.btn-special:hover {
+  background: #636363;
+}
+
+/* Operator buttons */
+.btn-operator {
+  background: #ff9f0a;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.btn-operator:hover {
+  background: #ffb340;
+}
+
+.btn-operator.active {
+  background: #ffffff;
+  color: #ff9f0a;
+}
+
+/* Equals */
+.btn-equals {
+  background: #ff9f0a;
+  color: #ffffff;
+  font-size: 26px;
+}
+
+.btn-equals:hover {
+  background: #ffb340;
+}
+
+.btn-equals:active {
+  transform: scale(0.93);
+  background: #ffc56e;
+}
+
+/* Zero button spans 2 columns */
+.btn-zero {
+  grid-column: span 2;
+  border-radius: 34px;
+  width: 100%;
+  justify-content: flex-start;
+  padding-left: 26px;
+}
